@@ -6,31 +6,67 @@ public class Voleibolista extends Atleta implements Evaluable {
     public Voleibolista() {
     }
 
-    public Voleibolista(int edad, int horasEntrenadas, String nombre, int bloqueos, int saquesEfectivos) {
-        super(edad, horasEntrenadas, nombre);
+    public Voleibolista(String nombre, int edad, int horasEntrenadas, int bloqueos, int saquesEfectivos) {
+        super(nombre, edad, horasEntrenadas);
         this.bloqueos = bloqueos;
         this.saquesEfectivos = saquesEfectivos;
     }
 
-    @Override
-    public void calcularRendimiento() {
-        double rendimiento = (saquesEfectivos*2)+(bloqueos*3);
-        System.out.println("El rendimiento fue "+ rendimiento);
+    public int getBloqueos() {
+        return bloqueos;
+    }
 
+    public void setBloqueos(int bloqueos) {
+        this.bloqueos = bloqueos;
+    }
+
+    public int getSaquesEfectivos() {
+        return saquesEfectivos;
+    }
+
+    public void setSaquesEfectivos(int saquesEfectivos) {
+        this.saquesEfectivos = saquesEfectivos;
+    }
+
+    @Override
+    public String toString() {
+        return "Voleibolista= " +
+                " Bloqueos: " + bloqueos +
+                ", Saques Efectivos: " + saquesEfectivos ;
+    }
+
+    @Override
+    public double calcularRendimiento() {
+
+        return (saquesEfectivos*2)+(bloqueos*3);
     }
 
     @Override
     public void clasificarNivel() {
-        if (30 > calcularRendimiento()) {
-
-
+        double rendimiento = calcularRendimiento();
+        if (rendimiento < 30){
+            System.out.println(" Nivel: Basico ");
+        }else if (rendimiento >=30 && rendimiento <= 70){
+            System.out.println(" Nivel: Competente ");
+        }else {
+            System.out.println(" Nivel: Elite ");
         }
+
 
 
     }
 
     @Override
     public void clasificarBono() {
+        double rendimiento = calcularRendimiento();
+        if (rendimiento < 30){
+            System.out.println("Bono: 50000");
+        }else if (rendimiento >=30 && rendimiento <= 70){
+            System.out.println(" Bono: 150000");
+        }else {
+            System.out.println(" Bono: 300000 ");
+        }
+
 
     }
 }

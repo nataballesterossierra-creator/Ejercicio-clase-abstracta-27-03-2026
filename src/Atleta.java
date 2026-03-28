@@ -7,10 +7,11 @@ public abstract class Atleta {
     public Atleta() {
     }
 
-    public Atleta(int edad, int horasEntrenadas, String nombre) {
+    public Atleta(String nombre, int edad, int horasEntrenadas) {
+        Nombre = nombre;
         Edad = edad;
         this.horasEntrenadas = horasEntrenadas;
-        Nombre = nombre;
+
     }
 
     public void mostrarInfo(){
@@ -21,5 +22,5 @@ public abstract class Atleta {
 
     }
 
-    public abstract void calcularRendimiento();
+    public abstract double calcularRendimiento();
 }
